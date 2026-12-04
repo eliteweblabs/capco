@@ -4,6 +4,9 @@
 import SimpleIcon from "./SimpleIcon.astro";
 import Button from "./Button.astro";
 import HeroSplitTitle from "./HeroSplitTitle.astro";
+import { globalClasses } from "../../pages/api/global/global-classes";
+
+const { globalContainer } = globalClasses();
 
 interface ButtonProps {
   text: string;
@@ -63,6 +66,8 @@ interface Props {
   rightButtonVariant?: string;
   /** When false, omit AOS attributes so hero is visible immediately (e.g. on /project where AOS init is skipped). */
   enableAos?: boolean;
+  /** When false, a parent already applies globalContainer. */
+  contained?: boolean | string;
 }
 
 const props = Astro.props;
@@ -95,7 +100,9 @@ const {
   backgroundVideoPoster = backgroundImage || "/hero.png",
   backgroundVideoAlt = "Hero background",
   enableAos = false,
+  contained = true,
 } = props;
+const useContainer = contained !== false && String(contained) !== "false";
 
 // Handle boolean/string conversion for shortcode compatibility
 const overlayProp = props.overlay ?? props.backgroundOverlay;
@@ -142,7 +149,7 @@ const heroMinHeight =
 ---
 
 <div
-  class={`col-span-12 py-8 md:py-12 w-max-w-7xl mx-auto relative overflow-hidden ${heroMinHeight ? "flex flex-col items-center justify-center" : ""}`}
+  class={`relative col-span-12 mx-auto overflow-hidden py-8 md:py-12 ${heroMinHeight ? "flex flex-col items-center justify-center" : ""}`}
   data-component-name="Hero"
   {...(enableAos && { "data-aos": "fade", "data-aos-duration": "600" })}
   style={
@@ -187,7 +194,7 @@ const heroMinHeight =
     )
   }
 
-  <div class={`mx-auto max-w-7xl px-8 sm:px-10 md:px-12 lg:px-16 w-full${hasBackground ? "relative z-10" : ""}`}>
+  <div class:list={[useContainer ? globalContainer : "w-full", hasBackground && "relative z-10"]}>
     <div class="text-center">
       <!-- Main Headline -->
       <h1

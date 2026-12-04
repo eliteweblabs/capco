@@ -1,8 +1,13 @@
 export const globalClasses = () => {
   return {
-    /** Centered content wrapper: mx-auto max-w-7xl px-4 sm:px-6 lg:px-8. Add mb-* for section spacing when needed. */
-    globalContainerPadding: "p-8 sm:p-12 md:p-16 lg:p-2xl:p-24",
-    globalContainer: "mx-auto max-w-7xl px-8 sm:px-12 md:px-16 lg:px-2xl:px-24",
+    /**
+     * The one page column. Centered, max 80rem, one gutter scale.
+     * Do not add another max-width or horizontal padding around it.
+     * Add mb-* / py-* for section spacing when needed.
+     */
+    globalContainer: "mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8",
+    /** Vertical section padding. Horizontal inset comes from globalContainer. */
+    globalContainerPadding: "py-8 sm:py-12 md:py-16 lg:py-24",
     globalInputClasses:
       "font-secondary w-full rounded-md border border-gray-300 px-3 py-2 text-base text-gray-900 transition-colors duration-200 placeholder:text-gray-400 focus:outline-none focus:border-primary-500 focus:ring-2 focus:ring-primary-500 shadow-secondary-inner-md scrollbar-hide dark:border-gray-600 bg-[var(--color-input-bg)] dark:text-white dark:placeholder:text-gray-700",
     /** Applied to form elements (excl. MultiStepForm). Use for consistent form spacing. */

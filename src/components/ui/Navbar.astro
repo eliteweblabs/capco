@@ -10,6 +10,9 @@ import PunchlistDrawerButton from "./PunchlistDrawerButton.astro";
 import ShareWidget from "./ShareWidget.astro";
 import CheckedInUsersIndicator from "../common/CheckedInUsersIndicator.astro";
 import MyCheckInIndicator from "../common/MyCheckInIndicator.astro";
+import { globalClasses } from "../../pages/api/global/global-classes";
+
+const { globalContainer } = globalClasses();
 
 interface Props {
   currentUser?: any;
@@ -59,11 +62,12 @@ const canCheckIn = currentUser && isAdminOrStaffOrSuperAdmin(currentUser.profile
   <!-- Main Navbar Content -->
   <div
     id="navbar-content"
-    class="flex h-16 min-w-0 justify-between gap-1 py-3 transition-opacity duration-200"
+    class:list={[
+      "flex h-16 min-w-0 items-center justify-between gap-1 py-3 transition-opacity duration-200",
+      isBackend ? "px-2" : globalContainer,
+    ]}
   >
-    <div
-      class={`flex min-w-0 flex-shrink-0 items-center gap-1 ${!currentUser ? "md:pl-4" : "md:pl-1.5"}`}
-    >
+    <div class="flex min-w-0 flex-shrink-0 items-center gap-1">
       <ToggleSidebar {currentUser} />
       <Logo link="/" file="svg" className="flex" />
     </div>
@@ -79,7 +83,7 @@ const canCheckIn = currentUser && isAdminOrStaffOrSuperAdmin(currentUser.profile
       )
     }
 
-    <div class="flex flex-shrink-0 items-center gap-2 pr-2">
+    <div class="flex flex-shrink-0 items-center gap-2">
       <!-- <ShareWidget
         direction="left"
         globalIconButtonClasses={globalIconButtonClasses}

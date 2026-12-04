@@ -1,5 +1,8 @@
 ---
 import Button from "../common/Button.astro";
+import { globalClasses } from "../../pages/api/global/global-classes";
+
+const { globalContainer } = globalClasses();
 
 /** When true, rendered inside CapcoHeroSection — no full-viewport min-height; parent stack sets height. */
 interface Props {
@@ -10,14 +13,11 @@ const { heroStack = false } = Astro.props;
 ---
 
 <div
-  class:list={[
-    "mx-auto flex w-full max-w-screen-xl items-center justify-between",
-    !heroStack && "h-full",
-  ]}
+  class:list={[globalContainer, "flex items-center justify-between", !heroStack && "h-full"]}
   style="overscroll-behavior-y: contain;"
   data-dynamic-height={heroStack ? undefined : "minHeight"}
 >
-  <div class="bg-radial-gradient flex flex-col items-center justify-center px-4">
+  <div class="bg-radial-gradient flex flex-col items-center justify-center">
     <div class="relative z-1 mb-0 inline-block text-left">
       <a
         href="/dashboard"
@@ -42,7 +42,9 @@ const { heroStack = false } = Astro.props;
       </a>
       <h1 class="mb-4 select-none text-5xl font-bold md:text-6xl">
         <span data-aos="fade-up" data-aos-delay="200"
-          >Plans Submitted. <em class="not-italic text-primary-600 dark:text-primary-400">Stamp Approved.</em><br /></span
+          >Plans Submitted. <em class="not-italic text-primary-600 dark:text-primary-400"
+            >Stamp Approved.</em
+          ><br /></span
         >
       </h1>
       <p
@@ -53,7 +55,8 @@ const { heroStack = false } = Astro.props;
         data-aos="fade-up"
         data-aos-delay="600"
       >
-        Jason Kahan, PE brings 30+ years of principal-level fire protection review — no associates, no handoffs. Submit your plans and get a stamped set back in 5–10 days.
+        Jason Kahan, PE brings 30+ years of principal-level fire protection review — no associates,
+        no handoffs. Submit your plans and get a stamped set back in 5–10 days.
       </p>
 
       <div class:list={["smoke-button hidden", heroStack && "pointer-events-auto"]}>

@@ -10,6 +10,9 @@ import type { PageContent } from "../../lib/content";
 import { getPageContent } from "../../lib/content";
 import { marked } from "marked";
 import { parseComponentShortcodes, type ComponentShortcode } from "../../lib/markdown-components";
+import { globalClasses } from "../../pages/api/global/global-classes";
+
+const { globalContainer } = globalClasses();
 
 // Layout imports (these are always needed)
 import LayoutDefault from "../layouts/LayoutDefault.astro";
@@ -259,33 +262,50 @@ const componentModules = await Promise.all(
   <div class="markdown-page-content w-full min-w-0 self-stretch">
     {
       displaySegments.map((seg) => {
+        let node = null;
         if (seg.type === "html") {
-          return <Fragment set:html={seg.content} />;
-        }
-        if (seg.type === "capcoHero") {
+          if (isTrivialHtml(seg.content)) return null;
+          node = <Fragment set:html={seg.content} />;
+        } else if (seg.type === "capcoHero") {
           if (!CapcoHeroSectionCmp) return null;
-          return (
+          node = (
             <div data-component-name="CapcoHeroSection">
               <CapcoHeroSectionCmp />
             </div>
           );
+        } else {
+          const mod = componentModules[seg.index];
+          if (!mod) return null;
+          const { component, Component } = mod;
+          const props = { ...component.props };
+          // default: LayoutDefault already applies globalContainer.
+          // fullwidth: non-hero segments are wrapped in globalContainer below.
+          if (
+            (template === "default" || template === "fullwidth") &&
+            (component.name === "Hero" || component.name === "HeroRothco")
+          ) {
+            props.contained = "false";
+          }
+          if (
+            component.name === "DynamicProjectsMap" &&
+            !props.projects &&
+            featuredProjectsForMap.length > 0
+          ) {
+            (props as { projects?: typeof featuredProjectsForMap }).projects =
+              featuredProjectsForMap;
+          }
+          node = (
+            <div data-component-name={component.name}>
+              <Component {...props} />
+            </div>
+          );
         }
-        const mod = componentModules[seg.index];
-        if (!mod) return null;
-        const { component, Component } = mod;
-        const props = { ...component.props };
-        if (
-          component.name === "DynamicProjectsMap" &&
-          !props.projects &&
-          featuredProjectsForMap.length > 0
-        ) {
-          (props as { projects?: typeof featuredProjectsForMap }).projects = featuredProjectsForMap;
+        // Homepage is full-bleed so the hero canvas can run edge to edge.
+        // Everything else on that template still sits in the page column.
+        if (template === "fullwidth" && seg.type !== "capcoHero") {
+          return <div class={globalContainer}>{node}</div>;
         }
-        return (
-          <div data-component-name={component.name}>
-            <Component {...props} />
-          </div>
-        );
+        return node;
       })
     }
   </div>
