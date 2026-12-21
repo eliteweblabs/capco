@@ -220,3 +220,101 @@ const galleryImages = [
   </div>
 
   <hr class="x7-divider" />
+
+  <!-- PRICING -->
+  <div class="x7-section x7-comps">
+    <h2>Pricing</h2>
+    <div class="x7-pricing-card">
+      <div class="label">Asking Price</div>
+      <div class="asking">$24,900</div>
+      <div class="obo">Or Best Offer — negotiation considered for serious buyers</div>
+    </div>
+    <h3 style="font-size:1rem;font-weight:700;margin-bottom:0.75rem;">Market Comparables</h3>
+    <table>
+      <tr><th>Comparable</th><th>Price</th><th>Type</th></tr>
+      <tr><td>X7 with case & accessories (eBay, Jun 2026)</td><td>$16,699</td><td>Completed sale</td></tr>
+      <tr><td>X7 with T100 tablet (eBay, Jul 2026)</td><td>$13,500</td><td>Completed sale</td></tr>
+      <tr><td>X7 with T10 & accessories (eBay, Aug 2026)</td><td>~$20,500</td><td>Best offer accepted</td></tr>
+      <tr><td>BuildingPoint SouthEast — used X7 kit</td><td>$19,995</td><td>Dealer asking</td></tr>
+      <tr><td>Precision Laser & Instrument — used X7</td><td>$24,000–$27,000</td><td>Dealer asking</td></tr>
+      <tr><td>AllTerra Central — X7 with T10x + software</td><td>$28,495</td><td>Dealer with warranty</td></tr>
+    </table>
+  </div>
+
+  <hr class="x7-divider" />
+
+  <!-- GALLERY -->
+  <div class="x7-section" id="gallery">
+    <h2>Photo Gallery</h2>
+    <div class="x7-gallery">
+      {galleryImages.map((img) => (
+        <a href={img.src} target="_blank" rel="noopener">
+          <img src={img.src} alt={img.alt} loading="lazy" />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <hr class="x7-divider" />
+
+  <!-- INQUIRY FORM -->
+  <div class="x7-section" id="inquiry">
+    <h2>Request Information</h2>
+    <p style="margin-bottom:1.5rem;color:#555;">Interested in this system? Send a message and we'll follow up with photos, serial number, service documentation, and pricing details.</p>
+    <form class="x7-form" id="x7-inquiry-form">
+      <input type="text" name="name" placeholder="Your Name" required />
+      <input type="text" name="company" placeholder="Company / Firm" />
+      <input type="email" name="email" placeholder="Email Address" required />
+      <input type="tel" name="phone" placeholder="Phone Number" />
+      <textarea name="message" placeholder="Tell us about your interest — are you looking for an outright purchase or consignment inquiry?"></textarea>
+      <input type="hidden" name="to" value="capco@function.farm" />
+      <input type="hidden" name="subject" value="Trimble X7 Inquiry — capcofire.com" />
+      <button type="submit">Send Inquiry</button>
+    </form>
+    <div class="x7-form-success" id="x7-success">
+      ✅ Message sent! We'll be in touch shortly with more details.
+    </div>
+  </div>
+
+  <!-- STICKY FOOTER -->
+  <div class="x7-sticky">
+    <div>
+      <div class="sticky-label">Asking Price</div>
+      <div class="sticky-price">$24,900 OBO</div>
+    </div>
+    <a href="#inquiry">Request Information</a>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="x7-footer">
+    <p>Listed by <a href="https://capcofire.com">CAP Design Group / CAPCO Fire</a> · Jason Kahan, P.E. · <a href="mailto:capco@function.farm">capco@function.farm</a></p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('x7-inquiry-form') as HTMLFormElement;
+    const success = document.getElementById('x7-success') as HTMLElement;
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const data = Object.fromEntries(new FormData(form));
+        try {
+          const res = await fetch('/api/forms/submit', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          if (res.ok) {
+            form.style.display = 'none';
+            success.style.display = 'block';
+          } else {
+            alert('There was an issue sending your message. Please email capco@function.farm directly.');
+          }
+        } catch {
+          alert('There was an issue sending your message. Please email capco@function.farm directly.');
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
